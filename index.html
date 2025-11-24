@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>반사 구분 웹앱</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+.container { max-width: 600px; margin: auto; }
+.box { padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+.result { margin-top: 20px; padding: 15px; border-radius: 10px; background: #f0f0f0; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>무조건반사 / 조건반사 구분기</h2>
+<p>예시를 입력하면 자동으로 반사 종류와 신경 경로를 보여줍니다.</p>
+
+<div class="box">
+<input id="exampleInput" type="text" placeholder="예: 뜨거운 것에 손을 대자 바로 뗀다" style="width:100%; padding:10px;">
+<button onclick="classify()" style="margin-top:10px; padding:10px; width:100%;">판별하기</button>
+</div>
+
+<div id="result" class="result" style="display:none;"></div>
+
+</div>
+
+<script>
+function classify() {
+    const text = document.getElementById("exampleInput").value;
+    let type = "";
+    let path = "";
+
+    const unconditionedKeywords = ["뜨거", "무릎", "빛", "갑자기", "소리", "통증", "자극"];
+    const conditionedKeywords = ["학습", "훈련", "벨", "조건", "반복", "기억"];
+
+    let isUnconditioned = unconditionedKeywords.some(k => text.includes(k));
+    let isConditioned = conditionedKeywords.some(k => text.includes(k));
+
+    if (isUnconditioned && !isConditioned) {
+        type = "무조건반사";
+        path = "자극 → 감각뉴런 → 척수 → 운동뉴런 → 근육";
+    } else if (isConditioned) {
+        type = "조건반사";
+        path = "학습된 자극 → 대뇌 → 척수 → 운동뉴런 → 근육";
+    } else {
+        type = "판단 불가 — 더 구체적으로 입력해 주세요!";
+        path = "";
+    }
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML =
+        `<h3>${type}</h3><p>${path}</p>`;
+}
+</script>
+
+</body>
+</html>
